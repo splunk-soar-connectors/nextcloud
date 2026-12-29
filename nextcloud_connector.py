@@ -105,7 +105,9 @@ class NextcloudConnector(BaseConnector):
             if download_folder is None or download_path is None or file_name is None:
                 return False, rest_result
             result = nc.get_directory_as_zip(download_folder, download_path)
-            rest_result = ph_rules.vault_add(container=container_id, file_location=download_path, file_name=file_name)
+            rest_result = ph_rules.vault_add(
+                container=container_id, file_location=download_path, file_name=file_name
+            )
         elif action == "download_file":
             download_file = kwargs.get("download_file", None)
             download_path = kwargs.get("download_path", None)
@@ -114,7 +116,9 @@ class NextcloudConnector(BaseConnector):
             if download_file is None or download_path is None or file_name is None:
                 return False, rest_result
             result = nc.get_file(download_file, download_path)
-            rest_result = ph_rules.vault_add(container=container_id, file_location=download_path, file_name=file_name)
+            rest_result = ph_rules.vault_add(
+                container=container_id, file_location=download_path, file_name=file_name
+            )
         elif action == "list":
             path = kwargs.get("path", None)
             depth = kwargs.get("depth", None)
@@ -149,17 +153,29 @@ class NextcloudConnector(BaseConnector):
         try:
             success, _, data = ph_rules.vault_info(vault_id=vault_id)
             if not success:
-                return action_result.set_status(phantom.APP_ERROR, f"Not found vault for {vault_id} id.")
+                return action_result.set_status(
+                    phantom.APP_ERROR, f"Not found vault for {vault_id} id."
+                )
             data = next(iter(data))
             name = data.get("name")
             file_path = data.get("path")
         except Exception as e:
-            return action_result.set_status(phantom.APP_ERROR, "There was an issue opening the file: " + str(e))
+            return action_result.set_status(
+                phantom.APP_ERROR, "There was an issue opening the file: " + str(e)
+            )
         if add_random_string is False:
             destination_path = param["destination_path"].lstrip("/").rstrip("/") + "/" + name
         else:
-            destination_path = param["destination_path"].lstrip("/").rstrip("/") + "/" + self._randomstr() + "_" + name
-        result, rest_result = self._make_rest_call(action="upload_file", destination_path=destination_path, file_path=file_path)
+            destination_path = (
+                param["destination_path"].lstrip("/").rstrip("/")
+                + "/"
+                + self._randomstr()
+                + "_"
+                + name
+            )
+        result, rest_result = self._make_rest_call(
+            action="upload_file", destination_path=destination_path, file_path=file_path
+        )
         if result is False:
             return action_result.set_status(phantom.APP_ERROR, "Action failed")
         summary = action_result.update_summary({})
@@ -199,7 +215,10 @@ class NextcloudConnector(BaseConnector):
         download_path = "/tmp/" + self._randomstr() + folder_name + ".zip"
         self.save_progress(f"download_path: {download_path}")
         result, rest_result = self._make_rest_call(
-            action="download_folder", download_folder=path, download_path=download_path, file_name=folder_name + ".zip"
+            action="download_folder",
+            download_folder=path,
+            download_path=download_path,
+            file_name=folder_name + ".zip",
         )
         if result is False:
             return action_result.set_status(phantom.APP_ERROR, "Action failed")
@@ -215,7 +234,12 @@ class NextcloudConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
         download_path = "/tmp/" + self._randomstr() + file_name
         self.save_progress(f"download_path: {download_path}")
-        result, rest_result = self._make_rest_call(action="download_file", download_file=path, download_path=download_path, file_name=file_name)
+        result, rest_result = self._make_rest_call(
+            action="download_file",
+            download_file=path,
+            download_path=download_path,
+            file_name=file_name,
+        )
         if result is False:
             return action_result.set_status(phantom.APP_ERROR, "Action failed")
         summary = action_result.update_summary({})
@@ -232,7 +256,14 @@ class NextcloudConnector(BaseConnector):
         result, rest_result = self._make_rest_call(action="list", path=path, depth=depth)
         if result is False:
             return action_result.set_status(phantom.APP_ERROR, "Action failed")
-        action_result.add_data({"result": [{"path": i.path, "file_type": i.file_type, "attributes": i.attributes} for i in rest_result]})
+        action_result.add_data(
+            {
+                "result": [
+                    {"path": i.path, "file_type": i.file_type, "attributes": i.attributes}
+                    for i in rest_result
+                ]
+            }
+        )
         summary = action_result.update_summary({})
         summary["status"] = "Success"
         return action_result.set_status(phantom.APP_SUCCESS)
@@ -244,7 +275,9 @@ class NextcloudConnector(BaseConnector):
         self.save_progress(f"initial_path: {initial_path}")
         destination_path = param.get("destination_path").lstrip("/").rstrip("/")
         self.save_progress(f"destination_path: {destination_path}")
-        result, rest_result = self._make_rest_call(action="move", initial_path=initial_path, destination_path=destination_path)
+        result, rest_result = self._make_rest_call(
+            action="move", initial_path=initial_path, destination_path=destination_path
+        )
         if result is False:
             return action_result.set_status(phantom.APP_ERROR, "Action failed")
         summary = action_result.update_summary({})
@@ -259,7 +292,13 @@ class NextcloudConnector(BaseConnector):
         result, rest_result = self._make_rest_call(action="file_info", path=path)
         if result is False:
             return action_result.set_status(phantom.APP_ERROR, "Action failed")
-        action_result.add_data({"path": rest_result.path, "file_type": rest_result.file_type, "attributes": rest_result.attributes})
+        action_result.add_data(
+            {
+                "path": rest_result.path,
+                "file_type": rest_result.file_type,
+                "attributes": rest_result.attributes,
+            }
+        )
         summary = action_result.update_summary({})
         summary["status"] = "Success"
         return action_result.set_status(phantom.APP_SUCCESS)
