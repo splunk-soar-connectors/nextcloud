@@ -82,25 +82,25 @@ class NextcloudConnector(BaseConnector):
         nc.login(self._username, self._password)
         rest_result = None
         if action == "upload_file":
-            destination_path = kwargs.get("destination_path", None)
-            file_path = kwargs.get("file_path", None)
+            destination_path = kwargs.get("destination_path")
+            file_path = kwargs.get("file_path")
             if destination_path is None and file_path is None:
                 return False, rest_result
             result = nc.put_file(destination_path, file_path)
         elif action == "delete":
-            delete_path = kwargs.get("delete_path", None)
+            delete_path = kwargs.get("delete_path")
             if delete_path is None:
                 return False, rest_result
             result = nc.delete(delete_path)
         elif action == "create_folder":
-            create_folder = kwargs.get("create_folder", None)
+            create_folder = kwargs.get("create_folder")
             if create_folder is None:
                 return False, rest_result
             result = nc.mkdir(create_folder)
         elif action == "download_folder":
-            download_folder = kwargs.get("download_folder", None)
-            download_path = kwargs.get("download_path", None)
-            file_name = kwargs.get("file_name", None)
+            download_folder = kwargs.get("download_folder")
+            download_path = kwargs.get("download_path")
+            file_name = kwargs.get("file_name")
             container_id = self.get_container_id()
             if download_folder is None or download_path is None or file_name is None:
                 return False, rest_result
@@ -109,9 +109,9 @@ class NextcloudConnector(BaseConnector):
                 container=container_id, file_location=download_path, file_name=file_name
             )
         elif action == "download_file":
-            download_file = kwargs.get("download_file", None)
-            download_path = kwargs.get("download_path", None)
-            file_name = kwargs.get("file_name", None)
+            download_file = kwargs.get("download_file")
+            download_path = kwargs.get("download_path")
+            file_name = kwargs.get("file_name")
             container_id = self.get_container_id()
             if download_file is None or download_path is None or file_name is None:
                 return False, rest_result
@@ -120,20 +120,20 @@ class NextcloudConnector(BaseConnector):
                 container=container_id, file_location=download_path, file_name=file_name
             )
         elif action == "list":
-            path = kwargs.get("path", None)
-            depth = kwargs.get("depth", None)
+            path = kwargs.get("path")
+            depth = kwargs.get("depth")
             if path is None or depth is None:
                 return False, rest_result
             rest_result = nc.list(path, depth=depth)
             result = True
         elif action == "move":
-            initial_path = kwargs.get("initial_path", None)
-            destination_path = kwargs.get("destination_path", None)
+            initial_path = kwargs.get("initial_path")
+            destination_path = kwargs.get("destination_path")
             if initial_path is None or destination_path is None:
                 return False, rest_result
             result = nc.move(initial_path, destination_path)
         elif action == "file_info":
-            path = kwargs.get("path", None)
+            path = kwargs.get("path")
             if path is None:
                 return False, rest_result
             rest_result = nc.file_info(path)
