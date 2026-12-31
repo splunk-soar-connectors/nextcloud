@@ -1,10 +1,10 @@
 # Nextcloud
 
-Publisher: Ionut Ciubotarasu \
-Connector Version: 1.0.2 \
-Product Vendor: Nextcloud \
-Product Name: Nextcloud \
-Minimum Product Version: 6.0.0
+Publisher: Ionut Ciubotarasu <br>
+Connector Version: 1.0.2 <br>
+Product Vendor: Nextcloud <br>
+Product Name: Nextcloud <br>
+Minimum Product Version: 7.0.0
 
 Perform various actions in a Nextcloud self hosted environment
 
@@ -21,21 +21,21 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration \
-[upload file](#action-upload-file) - Upload file to a Nextcloud folder \
-[delete item](#action-delete-item) - Delete a file or a folder \
-[create folder](#action-create-folder) - Create new folder \
-[download folder](#action-download-folder) - Download folder as zip \
-[download file](#action-download-file) - Download a specific file \
-[get folder content](#action-get-folder-content) - List folder content \
-[move file](#action-move-file) - Move files from a remote location to another \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration <br>
+[upload file](#action-upload-file) - Upload file to a Nextcloud folder <br>
+[delete item](#action-delete-item) - Delete a file or a folder <br>
+[create folder](#action-create-folder) - Create new folder <br>
+[download folder](#action-download-folder) - Download folder as zip <br>
+[download file](#action-download-file) - Download a specific file <br>
+[get folder content](#action-get-folder-content) - List folder content <br>
+[move file](#action-move-file) - Move files from a remote location to another <br>
 [get file info](#action-get-file-info) - Get file info
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity using supplied configuration
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 .
@@ -52,7 +52,7 @@ No Output
 
 Upload file to a Nextcloud folder
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 .
@@ -85,7 +85,7 @@ summary.total_objects_successful | numeric | | |
 
 Delete a file or a folder
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 .
@@ -112,7 +112,7 @@ summary.total_objects_successful | numeric | | |
 
 Create new folder
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 .
@@ -139,7 +139,7 @@ summary.total_objects_successful | numeric | | |
 
 Download folder as zip
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 .
@@ -166,7 +166,7 @@ summary.total_objects_successful | numeric | | |
 
 Download a specific file
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 .
@@ -193,7 +193,7 @@ summary.total_objects_successful | numeric | | |
 
 List folder content
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 .
@@ -222,7 +222,7 @@ summary.total_objects_successful | numeric | | |
 
 Move files from a remote location to another
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 .
@@ -251,7 +251,7 @@ summary.total_objects_successful | numeric | | |
 
 Get file info
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 .
@@ -278,7 +278,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
