@@ -1,7 +1,7 @@
 # Nextcloud
 
 Publisher: Ionut Ciubotarasu <br>
-Connector Version: 1.0.2 <br>
+Connector Version: 1.1.0 <br>
 Product Vendor: Nextcloud <br>
 Product Name: Nextcloud <br>
 Minimum Product Version: 7.0.0
