@@ -1,4 +1,4 @@
-# File: nextcloud_connector.py
+# This source file is nextcloud_connector.py.
 #
 # Copyright (c) Ionut Ciubotarasu, 2023-2025
 #
@@ -32,7 +32,6 @@ import phantom.app as phantom
 import phantom.rules as ph_rules
 
 # Usage of the consts file is recommended
-# from nextcloud_consts import *
 import requests
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector

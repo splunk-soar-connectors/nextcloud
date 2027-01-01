@@ -1,4 +1,4 @@
-# File: nextcloud_consts.py
+# This source file is nextcloud_consts.py.
 #
 # Copyright (c) Ionut Ciubotarasu, 2023-2025
 #

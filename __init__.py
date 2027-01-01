@@ -1,4 +1,4 @@
-# File: __init__.py
+# This source file is __init__.py.
 #
 # Copyright (c) Ionut Ciubotarasu, 2023-2025
 #
